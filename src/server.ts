@@ -1,10 +1,11 @@
-console.log("EXECUTED");
+// Architectural pattern: MVC, Dependency Injection, Mvp
 
-import moment from "moment";
+// Design pattern: MIddleware, Decorattor
 
-const currentTime = moment().format("YYYY MM DD");
-console.log(currentTime);
+import dotenv from 'dotenv';
+dotenv.config();
 
-const person: string = "Martin";
-const count: number = 100;
+// console.log('port:', process.env.PORT);
+
+
 
