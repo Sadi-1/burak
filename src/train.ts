@@ -31,5 +31,6 @@ console.log(palindromCheck("level")); // true
         css => SNAKE
 
    -Error handling
-    
+
 */
+
