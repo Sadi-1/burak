@@ -13,14 +13,13 @@ console.log("Hello world!")
 // console.log(getSquareNumbers([1, 2, 3]));
 
 
-function palindromCheck(str: string): boolean {
-    return str === str.split("").reverse().join("");
-}
+// function palindromCheck(str: string): boolean {
+//     return str === str.split("").reverse().join("");
+// }
 
-console.log(palindromCheck("dad")); // true
-console.log(palindromCheck("son")); // false
-console.log(palindromCheck("level")); // true
-
+// console.log(palindromCheck("dad")); // true
+// console.log(palindromCheck("son")); // false
+// console.log(palindromCheck("level")); // true
 
 /* Project Standarts:
     -Logging standarts
@@ -32,5 +31,25 @@ console.log(palindromCheck("level")); // true
 
    -Error handling
 
+   Traditional Api 
+   Rest Api 
+   GraphQL Api
+   ...
 */
+
+function calculateSumOfNumbers(arr: any[]): number {
+    let sum: number = 0;
+
+    for (let value of arr) {
+        if (typeof value === "number") {
+            sum += value;
+        }
+    }
+
+    return sum;
+}
+
+console.log(calculateSumOfNumbers([10, "10", { son: 10 }, true, 35]));
+
+
 
