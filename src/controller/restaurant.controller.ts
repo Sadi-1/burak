@@ -2,7 +2,9 @@ import { Request, Response } from "express";
 import { T } from "../libs/common";
 import MemberService from "../models/Member.service";
 import { MemberType } from "../libs/enums/member.enum";
-import { MemberInput } from "../libs/types/members";
+import { LoginInput, MemberInput } from "../libs/types/members";
+import Errors from "../libs/Errors";
+
 
 const restaurantController = {} as T;
 restaurantController.goHome = (req: Request, res: Response) => {
@@ -33,16 +35,31 @@ restaurantController.getSignup = (req: Request, res: Response) => {
     }
 };
 
-
-restaurantController.processLogin = (req: Request, res: Response) => {
+restaurantController.processLogin = async (req: Request, res: Response) => {
     try {
         console.log("processLogin")
-        res.send("DONE")
-    } catch (err) {
+        console.log("body:", req.body);
+        const input: LoginInput = req.body;
+
+        const  memberService = new MemberService();
+        const result =  await memberService.processLogin(input);
+
+        res.send(result) 
+    }  catch (err) {
         console.log("Error, processLogin:", err);
+        res.send(err);
+    
+        if (err instanceof Errors) {
+            return res.status(err.code).send(err);
+        }
+    
+        return res.status(500).send({
+            message: err instanceof Error
+                ? err.message
+                : "Something went wrong!"
+        });
     }
 };
-
 restaurantController.processSignup = async (req: Request, res: Response) => {
     try {
         console.log("processSignup");
@@ -57,8 +74,9 @@ restaurantController.processSignup = async (req: Request, res: Response) => {
         res.send(result);
     } catch (err) {
         console.log("Error, processSignup:", err);
-        res.send(err)
+        res.status(500).send(err);
     }
-};
-
+    
+}
 export default restaurantController;
+
