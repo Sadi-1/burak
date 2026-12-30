@@ -37,19 +37,23 @@ console.log("Hello world!")
    ...
 */
 
-function calculateSumOfNumbers(arr: any[]): number {
-    let sum: number = 0;
+// function calculateSumOfNumbers(arr: any[]): number {
+//     let sum: number = 0;
 
-    for (let value of arr) {
-        if (typeof value === "number") {
-            sum += value;
-        }
-    }
+//     for (let value of arr) {
+//         if (typeof value === "number") {
+//             sum += value;
+//         }
+//     }
 
-    return sum;
+//     return sum;
+// }
+
+// console.log(calculateSumOfNumbers([10, "10", { son: 10 }, true, 35]));
+
+// MITASK-P
+function objectToArray(obj: object): [string, any][] {
+    return Object.entries(obj);
 }
 
-console.log(calculateSumOfNumbers([10, "10", { son: 10 }, true, 35]));
-
-
-
+console.log(objectToArray({ a: 10, b: 20 }));

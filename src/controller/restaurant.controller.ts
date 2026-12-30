@@ -45,9 +45,9 @@ restaurantController.processLogin = async (req: Request, res: Response) => {
         const result =  await memberService.processLogin(input);
 
         res.send(result) 
-    }  catch (err) {
+    }  
+    catch (err) {
         console.log("Error, processLogin:", err);
-        res.send(err);
     
         if (err instanceof Errors) {
             return res.status(err.code).send(err);
@@ -59,6 +59,7 @@ restaurantController.processLogin = async (req: Request, res: Response) => {
                 : "Something went wrong!"
         });
     }
+    
 };
 restaurantController.processSignup = async (req: Request, res: Response) => {
     try {
