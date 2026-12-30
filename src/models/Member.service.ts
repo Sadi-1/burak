@@ -15,7 +15,6 @@ class MemberService {
     const exist = await this.memberModel
       .findOne({
         memberType: MemberType.RESTAURANT,
-        memberNick: input.memberNick,
       })
       .exec();
 
