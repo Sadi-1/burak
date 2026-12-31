@@ -37,6 +37,12 @@ console.log("Hello world!")
    ...
 */
 
+/*
+    Traditional FD => SSR => BSSR
+    Modern FD => SPA => REACT
+/*
+
+
 // function calculateSumOfNumbers(arr: any[]): number {
 //     let sum: number = 0;
 

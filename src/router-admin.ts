@@ -5,17 +5,16 @@ const routerAdmin = express.Router();
 import restaurantController from "./controller/restaurant.controller";
 
 // Restaurant
-routerAdmin.get("/", restaurantController.goHome);
 routerAdmin
+.get("/", restaurantController.goHome)
 .get("/login", restaurantController.getLogin)
-.post("/login", restaurantController.processLogin);
+.post("/login", restaurantController.processLogin)
 routerAdmin
 .get("/signup", restaurantController.getSignup)
 .post("/signup", restaurantController.processSignup);
 
 // Product 
 // User
-
 
 export default routerAdmin;
 
