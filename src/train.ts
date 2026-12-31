@@ -63,3 +63,13 @@ function objectToArray(obj: object): [string, any][] {
 }
 
 console.log(objectToArray({ a: 10, b: 20 }));
+
+
+//MITASK-Q
+function hasProperty(obj, str) {
+    return obj.hasOwnProperty(str);
+}
+
+console.log(hasProperty({name: "BMW", model: "M3"}, "model")); // true
+
+console.log(hasProperty({name: "BMW", model: "M3"}, "year")); // false
