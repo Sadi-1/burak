@@ -40,7 +40,7 @@ console.log("Hello world!")
 /*
     Traditional FD => SSR => BSSR
     Modern FD => SPA => REACT
-/*
+*/
 
 
 // function calculateSumOfNumbers(arr: any[]): number {
@@ -58,18 +58,17 @@ console.log("Hello world!")
 // console.log(calculateSumOfNumbers([10, "10", { son: 10 }, true, 35]));
 
 // MITASK-P
-function objectToArray(obj: object): [string, any][] {
-    return Object.entries(obj);
-}
+// function objectToArray(obj: object): [string, any][] {
+//     return Object.entries(obj);
+// }
 
-console.log(objectToArray({ a: 10, b: 20 }));
+// console.log(objectToArray({ a: 10, b: 20 }));
 
 
 //MITASK-Q
-function hasProperty(obj, str) {
+function hasProperty(obj: object, str: string): boolean {
     return obj.hasOwnProperty(str);
 }
 
 console.log(hasProperty({name: "BMW", model: "M3"}, "model")); // true
-
 console.log(hasProperty({name: "BMW", model: "M3"}, "year")); // false
