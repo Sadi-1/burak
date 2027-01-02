@@ -16,6 +16,7 @@ restaurantController.goHome = (req: Request, res: Response) => {
     // send, json, redirect, and, render
   } catch (err) {
     console.log("Error, goHome:", err);
+    res.redirect("/admin");
   }
 };
 
@@ -25,6 +26,8 @@ restaurantController.getSignup = (req: Request, res: Response) => {
     res.render("signup");
   } catch (err) {
     console.log("Error, getSignup:", err);
+    res.redirect("/admin");
+
   }
 };
 
@@ -34,6 +37,7 @@ restaurantController.getLogin = (req: Request, res: Response) => {
     res.render("login");
   } catch (err) {
     console.log("Error, getLogin:", err);
+    res.redirect("/admin");
   }
 };
 
@@ -48,7 +52,11 @@ restaurantController.processSignup = async (req: AdminRequest, res: Response) =>
     
   } catch (err) {
     console.log("Error, processSignup:", err);
-    res.status(500).send(err);
+    const message = err instanceof Errors ? err.message : "Something went wrong!";
+    res.send(
+        `<script>alert(${message}); window.location.replace('admin/signup')</script>`
+    );
+
   }
 };
 
@@ -62,6 +70,10 @@ restaurantController.processLogin = async (req: AdminRequest, res: Response) => 
 
   } catch (err) {
     console.log("Error, processLogin:", err);
+    const message = err instanceof Errors ? err.message : "Something went wrong!";
+    res.send(
+        `<script>alert(${message}); window.location.replace('admin/login')</script>`
+    );
 
     if (err instanceof Errors) {
       return res.status(err.code).send(err);
@@ -70,6 +82,21 @@ restaurantController.processLogin = async (req: AdminRequest, res: Response) => 
     return res.status(500).send({
       message: err instanceof Error ? err.message : "Something went wrong!",
     });
+  }
+};
+
+restaurantController.logout = async (
+  req: AdminRequest,
+  res: Response
+) => {
+  try {
+    console.log("logout");
+    req.session.destroy(function () {
+      res.redirect("/admin");
+    });
+  } catch (err) {
+    console.log("Error, logout:", err);
+    res.redirect("/admin");
   }
 };
 

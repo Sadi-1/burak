@@ -12,7 +12,8 @@ routerAdmin
 routerAdmin
   .get("/signup", restaurantController.getSignup)
   .post("/signup", restaurantController.processSignup)
-  .get("/check-me", restaurantController.checkAuthSession);
+  .get("/check-me", restaurantController.checkAuthSession)
+  .get("/logout", restaurantController.logout);
 // Product
 // User
 
