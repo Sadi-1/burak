@@ -4,6 +4,7 @@ import MemberService from "../models/Member.service";
 import { MemberType } from "../libs/enums/member.enum";
 import { AdminRequest, LoginInput, MemberInput } from "../libs/types/members";
 import Errors from "../libs/Errors";
+import { Message } from "../libs/Errors";
 
 const memberService = new MemberService();
 
@@ -69,6 +70,28 @@ restaurantController.processLogin = async (req: AdminRequest, res: Response) => 
     return res.status(500).send({
       message: err instanceof Error ? err.message : "Something went wrong!",
     });
+  }
+};
+
+restaurantController.checkAuthSession = async (
+  req: AdminRequest,
+  res: Response
+) => {
+  try {
+    console.log("checkAuthSession");
+
+    if (req.session?.member) {
+      res.send(
+        `<script>alert("${req.session.member.memberNick}")</script>`
+      );
+    } else {
+      res.send(
+        `<script>alert("${Message.NOT_AUTHENTICATED}")</script>`
+      );
+    }
+  } catch (err) {
+    console.log("Error, checkAuthSession:", err);
+    res.send(err);
   }
 };
 
