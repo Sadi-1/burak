@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import { T } from "../libs/common";
 import MemberService from "../models/Member.service";
 import { MemberType } from "../libs/enums/member.enum";
-import { LoginInput, MemberInput } from "../libs/types/members";
+import { AdminRequest, LoginInput, MemberInput } from "../libs/types/members";
 import Errors from "../libs/Errors";
 
 const memberService = new MemberService();
@@ -36,31 +36,29 @@ restaurantController.getLogin = (req: Request, res: Response) => {
   }
 };
 
-restaurantController.processSignup = async (req: Request, res: Response) => {
+restaurantController.processSignup = async (req: AdminRequest, res: Response) => {
   try {
     console.log("processSignup");
-    console.log("body", req.body);
     const newMember: MemberInput = req.body;
     newMember.memberType = MemberType.RESTAURANT;
-
     const result = await memberService.processSignup(newMember);
-    // TODO: SESSION AUTHENTICATION
+    req.session.member = result;
     res.send(result);
+    
   } catch (err) {
     console.log("Error, processSignup:", err);
     res.status(500).send(err);
   }
 };
 
-restaurantController.processLogin = async (req: Request, res: Response) => {
+restaurantController.processLogin = async (req: AdminRequest, res: Response) => {
   try {
     console.log("processLogin");
-    console.log("body:", req.body);
     const input: LoginInput = req.body;
-
     const result = await memberService.processLogin(input);
-    // TODO: SESSION AUTHENTICATION
+    req.session.member = result;
     res.send(result);
+
   } catch (err) {
     console.log("Error, processLogin:", err);
 
